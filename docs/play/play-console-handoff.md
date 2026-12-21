@@ -29,7 +29,7 @@ For the agent entering Navbar into Google Play Console. Everything to type or up
 
 ## Part 2 · Build the bundle
 
-Run from the repository folder, on the `play-internal-release` branch or wherever it has been merged.
+Run from the repository folder, on `main`.
 
 ```sh
 export ANDROID_HOME=~/Library/Android/sdk
