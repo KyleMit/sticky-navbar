@@ -33,6 +33,7 @@ class MainActivity : Activity() {
         refresh()
     }
 
+    private val samsung = Build.MANUFACTURER.equals("samsung", ignoreCase = true)
     private var waiting = false
     private var restarting = false
     private var status: SetupStatus? = null
@@ -132,7 +133,7 @@ class MainActivity : Activity() {
 
     private fun refresh() {
         val next = SetupStatus(
-            accessibilityAllowed = restarting || access.isAllowed(),
+            accessibilityAllowed = restarting || (access.isAllowed() && NavbarConfig.hasConsent(this)),
             batteryUnrestricted = power.isIgnoringBatteryOptimizations(packageName),
             serviceConnected = !restarting && NavbarService.isConnected,
             waitingForService = waiting,
@@ -232,6 +233,11 @@ class MainActivity : Activity() {
                 when {
                     done -> emptyList()
                     accessibility -> settingsSteps(R.string.step_on)
+                    BuildConfig.PLAY_STORE -> listOf(
+                        getText(R.string.step_open),
+                        getText(if (samsung) R.string.step_battery_samsung else R.string.step_battery),
+                        getText(R.string.step_unrestricted),
+                    )
                     else -> listOf(getText(R.string.step_keep_running), getText(R.string.step_allow))
                 },
                 tint,
@@ -242,7 +248,7 @@ class MainActivity : Activity() {
             }
             item.findViewById<Button>(R.id.item_action).apply {
                 visibility = if (done) View.GONE else View.VISIBLE
-                setText(if (accessibility) R.string.open_settings else R.string.keep_running)
+                setText(if (accessibility || BuildConfig.PLAY_STORE) R.string.open_settings else R.string.keep_running)
                 setOnClickListener { if (accessibility) openAccessibility() else requestBattery() }
             }
             item.findViewById<Button>(R.id.item_link).apply {
@@ -257,7 +263,6 @@ class MainActivity : Activity() {
     }
 
     private fun settingsSteps(last: Int): List<CharSequence> {
-        val samsung = Build.MANUFACTURER.equals("samsung", ignoreCase = true)
         val find = getText(if (samsung) R.string.step_find_samsung else R.string.step_find)
         return listOf(getText(R.string.step_open), TextUtils.expandTemplate(find, getString(R.string.app_name)), getText(last))
     }
@@ -281,12 +286,23 @@ class MainActivity : Activity() {
         if (view.text.toString() != text) view.text = text
     }
 
-    private fun openAccessibility() = open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+    private fun openAccessibility() {
+        if (NavbarConfig.hasConsent(this)) open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        else startActivityForResult(Intent(this, DisclosureActivity::class.java), DISCLOSURE)
+    }
 
-    // Navbar is installed directly on its owner's phone, so the direct prompt is appropriate here.
+    @Deprecated("The platform Activity has no newer equivalent without AndroidX.")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == DISCLOSURE && resultCode == RESULT_OK && !access.isAllowed()) openAccessibility()
+    }
+
+    // Google Play restricts the one-tap prompt, so its build opens the app's own settings page instead.
     @SuppressLint("BatteryLife")
-    private fun requestBattery() =
-        open(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.fromParts("package", packageName, null)))
+    private fun requestBattery() {
+        val action = if (BuildConfig.PLAY_STORE) Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+        else Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+        open(Intent(action, Uri.fromParts("package", packageName, null)))
+    }
 
     private fun open(intent: Intent) {
         try {
@@ -307,5 +323,6 @@ class MainActivity : Activity() {
     private companion object {
         const val SERVICE_WAIT_MS = 6_000L
         const val LARGE_TEXT = 1.5f
+        const val DISCLOSURE = 1
     }
 }

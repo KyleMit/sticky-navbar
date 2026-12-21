@@ -1,6 +1,6 @@
 # Navbar for Android
 
-Navbar adds a 26 dp row of Recents, Home, and Back buttons to a single fullscreen app on Android 16 and later. Open the target through Android as usual and enable Navbar through its setup screen. The app uses window-change metadata and Android global navigation actions. Setup asks for Accessibility and for permission to keep running in the background. Builds declare no accessibility content, gesture, or screenshot capabilities.
+Navbar adds a 26 dp row of Recents, Home, and Back buttons to a single fullscreen app on Android 16 and later. Open the target through Android as usual and enable Navbar through its setup screen. The app uses window-change metadata and Android global navigation actions. The Google Play build declares no permissions. Builds you install directly add two, for the battery prompt and one-tap restart. All builds declare no accessibility content, gesture, or screenshot capabilities.
 
 The swipe-revealed Android bar can overlap Navbar, and an Android permission dialog can leave Navbar attached. The owner accepts both behaviors for the prototype. [Emulator results](docs/emulator-results.md) · [Acceptance log](docs/Navbar-Test-Log.csv)
 
@@ -21,7 +21,7 @@ Use a JDK 17 or newer and install Android SDK Platform 37 and Platform Tools. Se
 | `:app:assembleOwner` | `io.github.kylemit.navbar.owner` | `com.nianticlabs.pokemongo` | 16 |
 | `:app:bundleRelease` | `io.github.kylemit.navbar` | `com.nianticlabs.pokemongo` | 16 |
 
-The owner APK is debug-signed. The release build produces an unsigned AAB. Confirm the installed game package and application ID on the owner’s phone before a store upload.
+The owner APK is debug-signed. The release build is shrunk, and signed only when an upload key is configured. See [Google Play internal release](docs/play/internal-release.md).
 
 [Attached Samsung test results](docs/samsung-test-results.md)
 
@@ -62,6 +62,6 @@ adb shell pm grant io.github.kylemit.navbar.owner android.permission.WRITE_SECUR
 
 The app uses that permission only to turn its own service off and on. Uninstalling the app removes it.
 
-The setup screen has no accessibility disclosure, and the app declares a restricted battery permission. Revisit both before any Google Play upload.
+The Google Play build leaves this permission out, so it always uses the guided steps.
 
 Enable only one Navbar service at a time. Disable it from Android Accessibility settings after testing.

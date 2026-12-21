@@ -1,0 +1,10 @@
+<!-- Only for builds installed directly. Google Play restricts both permissions, so the release build leaves them out. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Optional. Granted only over adb, so the setup screen can restart a disconnected service. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+</manifest>

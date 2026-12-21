@@ -16,6 +16,14 @@ internal object NavbarConfig {
         preferences(context).edit().putBoolean("buttons_on", on).apply()
     }
 
+    /** Google Play requires agreement before Navbar uses accessibility. Other builds don't ask. */
+    fun hasConsent(context: Context): Boolean =
+        !BuildConfig.PLAY_STORE || preferences(context).getBoolean("accessibility_consent", false)
+
+    fun recordConsent(context: Context) {
+        preferences(context).edit().putBoolean("accessibility_consent", true).apply()
+    }
+
     // WindowManager supplies its own layout parameters.
     @SuppressLint("InflateParams")
     fun inflateStrip(context: Context): NavbarStrip =

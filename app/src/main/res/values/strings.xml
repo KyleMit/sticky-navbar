@@ -44,8 +44,22 @@
     <string name="step_off_on">Turn the switch off, then on</string>
     <string name="step_keep_running">Tap <b>Keep Navbar running</b> below</string>
     <string name="step_allow">Tap <b>Allow</b></string>
+    <string name="step_battery">Tap <b>App battery usage</b>, then <b>Allow background usage</b></string>
+    <string name="step_battery_samsung">Tap <b>Battery</b></string>
+    <string name="step_unrestricted">Choose <b>Unrestricted</b></string>
     <string name="open_settings">Open settings</string>
     <string name="keep_running">Keep Navbar running</string>
+
+    <string name="disclosure_title">How Navbar uses accessibility</string>
+    <string name="disclosure_message">Navbar uses Android’s AccessibilityService API to tell when your game is open and to go Back, Home or to Recents when you tap a button.</string>
+    <string name="disclosure_sees_heading">What it sees</string>
+    <string name="disclosure_sees">Which app or window is on screen, each time that changes. It doesn’t read what’s inside.</string>
+    <string name="disclosure_why_heading">Why</string>
+    <string name="disclosure_why">To show the buttons over %1$s and hide them everywhere else.</string>
+    <string name="disclosure_where_heading">Where it goes</string>
+    <string name="disclosure_where">Nowhere. It stays on this phone, and is never saved or shared.</string>
+    <string name="agree">Agree</string>
+    <string name="decline">Not now</string>
 
     <string name="disconnected_heading">Android disconnected the buttons</string>
     <string name="disconnected_detail">This screen still works, but the part that draws the buttons has stopped.</string>

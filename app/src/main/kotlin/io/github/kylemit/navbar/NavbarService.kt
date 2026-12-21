@@ -49,7 +49,7 @@ class NavbarService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         if (!connected || event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
-            event.eventTime < state.observedAt
+            event.eventTime < state.observedAt || !NavbarConfig.hasConsent(this)
         ) return
 
         val changes = event.contentChangeTypes

@@ -1,0 +1,110 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/disclosure"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/yellow_page"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/pill"
+            android:backgroundTint="@color/yellow_tint"
+            android:importantForAccessibility="no"
+            android:padding="12dp"
+            android:src="@drawable/ic_accessibility" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/disclosure_title"
+            android:textColor="@color/ink"
+            android:textSize="28sp" />
+
+        <TextView
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/disclosure_message"
+            android:textColor="@color/ink_soft" />
+
+        <LinearLayout
+            style="@style/Card"
+            android:padding="16dp">
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/disclosure_sees_heading" />
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/disclosure_sees"
+                    android:textColor="@color/ink_soft" />
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/disclosure_why_heading" />
+
+                <TextView
+                    android:id="@+id/disclosure_why"
+                    style="@style/Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ink_soft" />
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/disclosure_where_heading" />
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/disclosure_where"
+                    android:textColor="@color/ink_soft" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/agree"
+            style="@style/MainButton"
+            android:layout_marginTop="24dp"
+            android:text="@string/agree" />
+
+        <Button
+            android:id="@+id/decline"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif-medium"
+            android:minHeight="50dp"
+            android:text="@string/decline"
+            android:textAllCaps="false"
+            android:textColor="@color/action"
+            android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>

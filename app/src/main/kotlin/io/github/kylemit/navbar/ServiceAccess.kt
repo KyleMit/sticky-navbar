@@ -30,8 +30,8 @@ internal class ServiceAccess(context: Context) {
     fun isAllowed(): Boolean = Settings.Secure.getInt(resolver, Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 1 &&
         ServiceList.contains(read(), names)
 
-    /** Only granted from a computer: adb shell pm grant <package> android.permission.WRITE_SECURE_SETTINGS */
-    fun canRestart(): Boolean =
+    /** Never in the Google Play build. Only granted from a computer: adb shell pm grant <package> android.permission.WRITE_SECURE_SETTINGS */
+    fun canRestart(): Boolean = !BuildConfig.PLAY_STORE &&
         context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
 
     /** Turns the service off and on again, leaving every other accessibility service alone. */
