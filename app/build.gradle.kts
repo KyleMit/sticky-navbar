@@ -17,8 +17,8 @@ android {
         applicationId = "io.github.kylemit.navbar"
         minSdk = 36
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
 
         buildConfigField("String", "TARGET_PACKAGE", "\"com.nianticlabs.pokemongo\"")
         buildConfigField("boolean", "PLAY_STORE", "true")

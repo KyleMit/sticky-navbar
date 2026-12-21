@@ -11,9 +11,11 @@
 
 ## First release
 
-Follow the [Play Console handoff](play-console-handoff.md). It covers signing, the build, every Console field and the phone checks.
+Done. It followed the [Play Console handoff](play-console-handoff.md). It covers signing, the build, every Console field and the phone checks.
 
 ## Later releases
+
+Version 2 and the store page have their own [update handoff](update-handoff.md).
 
 1. Raise `versionCode` in `app/build.gradle.kts`. Google Play rejects a code it has already seen.
 2. Build and check the signature:

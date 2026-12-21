@@ -1,5 +1,7 @@
 # Play Console handoff
 
+**This first release is done.** For version 2 and the store page, use the [update handoff](update-handoff.md), which points back here for shared answers.
+
 For the agent entering Navbar into Google Play Console. Everything to type or upload is here.
 
 **Goal:** Navbar 0.1.0 on the **Internal testing** track, with the owner as the only tester.
@@ -12,7 +14,7 @@ For the agent entering Navbar into Google Play Console. Everything to type or up
 - **Ask the owner right before:** accepting any terms or legal declaration, creating the app, uploading the first bundle, and starting the rollout.
 - **Never open, show or copy** Splotch's `keystore.properties` or its password. The build reads it by itself.
 - **Don't guess.** If the Console asks for something not covered here, or its wording changes the meaning of an answer, stop and ask the owner.
-- Only complete Part 4 if the Console requires it. Google says you can [start an internal test before completing app setup](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en).
+- The first release doesn't have to wait for Part 4, but finish Part 4 afterwards so the store page isn't bare. Google says you can [start an internal test before completing app setup](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en).
 
 ## Part 1 · The owner does this first
 
@@ -126,29 +128,7 @@ The owner uploads it, for example as an unlisted YouTube video, and supplies the
 
 ### Store listing
 
-**Grow users → Store presence → Main store listing**
-
-| Field | Enter or upload |
-| --- | --- |
-| App name | `Navbar` |
-| Short description | `Adds Back, Home and Recents buttons to a fullscreen game.` |
-| App icon | [icon-512.png](icon-512.png) |
-| Feature graphic | [feature-graphic.jpg](feature-graphic.jpg) |
-| Phone screenshots, in order | [1](screenshot-1-setup.jpg), [2](screenshot-2-accessibility.jpg), [3](screenshot-3-ready.jpg) |
-| Category | Tools |
-
-Full description:
-
-```text
-Navbar adds a slim row of Recents, Home and Back buttons to a fullscreen game that hides Android's own.
-
-The buttons appear when the game opens and go away when you leave it. Setup takes two steps, and one switch turns the buttons off whenever you like.
-
-HOW IT USES ACCESSIBILITY
-Navbar uses Android's AccessibilityService API to tell when the game is on screen, and to go Back, Home or to Recents when you tap a button. It asks for your agreement first. It doesn't read what's on your screen, and nothing is saved or shared.
-
-Navbar is an independent app. It is not affiliated with or endorsed by the maker of any game.
-```
+Enter everything in [store-listing.md](store-listing.md). It isn't needed to install an internal test, but without it Google Play shows a bare page with a temporary name.
 
 ## Part 5 · On the phone
 

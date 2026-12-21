@@ -1,0 +1,9 @@
+<!-- Android tints this one color for themed icons, so the dots are holes in the bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.5"
+        android:pathData="M45.5,25.5H62.5A9,9 0 0 1 71.5,34.5V73.5A9,9 0 0 1 62.5,82.5H45.5A9,9 0 0 1 36.5,73.5V34.5A9,9 0 0 1 45.5,25.5Z" />
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+        android:pathData="M46,66H62A4.5,4.5 0 0 1 66.5,70.5V73A4.5,4.5 0 0 1 62,77.5H46A4.5,4.5 0 0 1 41.5,73V70.5A4.5,4.5 0 0 1 46,66ZM45.1,71.75a1.9,1.9 0 1 0 3.8,0a1.9,1.9 0 1 0 -3.8,0ZM52.1,71.75a1.9,1.9 0 1 0 3.8,0a1.9,1.9 0 1 0 -3.8,0ZM59.1,71.75a1.9,1.9 0 1 0 3.8,0a1.9,1.9 0 1 0 -3.8,0Z" />
+</vector>
