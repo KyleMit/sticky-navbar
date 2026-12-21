@@ -1,6 +1,6 @@
 # Navbar for Android
 
-Navbar adds a 26 dp row of Recents, Home, and Back buttons to a single fullscreen app on Android 16 and later. Open the target through Android as usual and enable Navbar through its setup screen. The app uses window-change metadata and Android global navigation actions. Production builds ask for no runtime permissions and declare no accessibility content, gesture, or screenshot capabilities.
+Navbar adds a 26 dp row of Recents, Home, and Back buttons to a single fullscreen app on Android 16 and later. Open the target through Android as usual and enable Navbar through its setup screen. The app uses window-change metadata and Android global navigation actions. Setup asks for Accessibility and for permission to keep running in the background. Builds declare no accessibility content, gesture, or screenshot capabilities.
 
 The swipe-revealed Android bar can overlap Navbar, and an Android permission dialog can leave Navbar attached. The owner accepts both behaviors for the prototype. [Emulator results](docs/emulator-results.md) · [Acceptance log](docs/Navbar-Test-Log.csv)
 
@@ -35,7 +35,7 @@ adb -s emulator-5554 install -r fixture/build/outputs/apk/debug/fixture-debug.ap
 adb -s emulator-5554 install -r fixture/build/outputs/apk/control/fixture-control.apk
 ```
 
-1. Open **Navbar Fixture Test**, choose **Agree and open settings**, then enable **Navbar Fixture Test** in Android Accessibility settings.
+1. Open **Navbar Fixture Test** and follow its two steps: turn on Accessibility, then allow it to keep running. The screen updates by itself and says **You’re all set** when both are done.
 2. Open **Navbar Fullscreen Fixture**. Accept Android’s first-time fullscreen tip if shown. Open the profile and use the rightmost button to return to the map. Try Home and Recents and return to the fixture.
 3. Switch from the fixture to **Other Fullscreen App** or Settings. You can check that Android removed the window with `adb -s emulator-5554 shell dumpsys window | rg 'Navbar strip'`.
 
@@ -51,5 +51,17 @@ To test window cleanup and service recovery after process loss, use the disposab
 ```sh
 python3 tools/navbar-emulator-check.py --serial emulator-5554 --cold 0 --warm 0 --recovery
 ```
+
+## If the buttons stop working
+
+If Android disconnects the service, the setup screen says **Buttons aren’t working** and walks through turning it off and on in Android settings. To get a one-tap **Restart the buttons** button instead, run this once from a computer:
+
+```sh
+adb shell pm grant io.github.kylemit.navbar.owner android.permission.WRITE_SECURE_SETTINGS
+```
+
+The app uses that permission only to turn its own service off and on. Uninstalling the app removes it.
+
+The setup screen has no accessibility disclosure, and the app declares a restricted battery permission. Revisit both before any Google Play upload.
 
 Enable only one Navbar service at a time. Disable it from Android Accessibility settings after testing.

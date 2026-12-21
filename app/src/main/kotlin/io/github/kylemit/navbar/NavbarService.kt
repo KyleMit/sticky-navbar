@@ -43,6 +43,7 @@ class NavbarService : AccessibilityService() {
             registerReceiver(screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), RECEIVER_NOT_EXPORTED)
             touchProtection?.start()
             connected = true
+            setConnected(true)
         }
     }
 
@@ -154,7 +155,7 @@ class NavbarService : AccessibilityService() {
     private fun deviceAllowsOverlay(): Boolean =
         connected && power.isInteractive && !keyguard.isKeyguardLocked &&
             resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT &&
-            NavbarConfig.hasConsent(this)
+            NavbarConfig.buttonsOn(this)
 
     private fun onClick(action: NavigationAction, generation: Long) {
         if (!state.allows(generation) || !deviceAllowsOverlay() ||
@@ -179,9 +180,22 @@ class NavbarService : AccessibilityService() {
     private fun disconnect() {
         if (connected) {
             connected = false
+            setConnected(false)
             unregisterReceiver(screenOff)
             touchProtection?.stop()
         }
         invalidate()
+    }
+
+    /** The setup screen shares this process, so it can read the live connection directly. */
+    internal companion object {
+        var isConnected = false
+            private set
+        var onConnectionChanged: (() -> Unit)? = null
+
+        private fun setConnected(value: Boolean) {
+            isConnected = value
+            onConnectionChanged?.invoke()
+        }
     }
 }

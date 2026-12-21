@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Navbar setup screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#E9EBF0;color:#1C2233;font:16px/24px Roboto,sans-serif}
+main{display:flex;flex-wrap:wrap;gap:36px 32px}
+figure{margin:0;width:min(412px,100%)}figcaption{margin-bottom:10px;font-weight:500}
+.phone{height:800px;border-radius:28px;overflow:hidden;background:var(--page)}
+.hero{height:252px;display:flex;justify-content:center;background:var(--tint)}
+.body{margin-top:-26px;padding:0 24px;position:relative}
+svg{display:block;flex:none}
+h1{margin:12px 0 0;font-size:28px;line-height:34px;font-weight:500}
+.sub{margin:4px 0 0;color:#474E60}
+.card{margin-top:20px;padding:0 14px;border-radius:16px;background:#fff;box-shadow:0 1px 2px #1c223314,0 4px 16px #1c223312}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0}.row+.row{border-top:1px solid #E8EAF0}
+.row>div{flex:1}.row small{display:block;font-size:14px;line-height:20px;color:#5A6174}
+.pill{padding:3px 12px;border-radius:14px;font-size:15px;line-height:22px;font-weight:500}
+.done{background:#DDF3E3;color:#17603A}.todo{background:#FBE7B2;color:#6B4300}
+h2{margin:22px 0 0;font-size:16px;line-height:24px;font-weight:500}
+ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:n}
+li{counter-increment:n;display:flex;gap:12px}li::before{content:counter(n);flex:none;width:24px;border-radius:12px;background:var(--tint);text-align:center;font-size:14px;font-weight:500}
+b{font-weight:500}
+details+details{border-top:1px solid #E8EAF0}
+summary{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary>div{flex:1}summary small{display:block;font-size:14px;line-height:20px;color:#5A6174}
+summary:focus-visible,button:focus-visible{outline:3px solid #2557B8;outline-offset:2px;border-radius:12px}
+.chev{transition:transform .15s}details[open] .chev{transform:rotate(180deg)}
+.in{padding:2px 0 16px}.in p{margin:0;color:#474E60}.in ol{margin-top:2px}.in .main{margin-top:16px}
+.quiet{height:44px;margin-top:6px;padding:0;border:0;background:none;color:#2557B8}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+button{font:500 16px Roboto,sans-serif}
+.main{width:100%;height:50px;margin-top:20px;border:0;border-radius:25px;background:#2557B8;color:#fff}
+.sw{flex:none;width:52px;height:32px;padding:4px;border:0;border-radius:16px;background:#6B7285;display:flex}
+.sw::after{content:"";width:24px;height:24px;border-radius:12px;background:#fff}
+.sw[aria-checked=true]{background:#1F8049;justify-content:flex-end}
+.alert{padding:14px 16px 16px;background:#FDEBE3}.alert h2{margin:0;color:#872C0C}.alert p{margin:4px 0 0}.alert .main{margin-top:14px}
+</style>
+</head>
+<body>
+<main id="screens"></main>
+<script>
+{
+const glyphs = ["M1.5,3.4H14.5M1.5,8H14.5M1.5,12.6H14.5", "M5,1.7H11Q14.3,1.7 14.3,5V11Q14.3,14.3 11,14.3H5Q1.7,14.3 1.7,11V5Q1.7,1.7 5,1.7Z", "M11,1.6L4.6,8L11,14.4"];
+const wave = ([y, a, ph, c]) => `<path fill="${c}" d="M12,224L${Array.from({length: 41}, (_, i) => `${12 + 6*i},${(y + a*Math.sin(ph + i*.155)).toFixed(1)}`).join("L")}V224Z"/>`;
+const waves = [[64,20,0,"#FFB79A"],[92,22,1.2,"#F58CA6"],[120,20,2.5,"#B58AE6"],[148,18,3.7,"#7C8DF0"],[176,14,5,"#55B7E8"]].map(wave).join("");
+const icons = (c, o) => glyphs.map((d, i) => `<path transform="translate(${[50.3,124,197.7][i]} 199)" d="${d}" stroke="${c}" stroke-opacity="${o}" stroke-width="1.8"/>`).join("");
+const slot = '<rect x="26" y="193" width="212" height="28" rx="14" fill="#fff" fill-opacity=".75" stroke="#1F2A44" stroke-width="1.8" stroke-dasharray="5 6"/>';
+const strip = {on: `<rect x="12" y="190" width="240" height="34" fill="#0E7C74" fill-opacity=".92"/>${icons("#fff", 1)}`, off: slot, faded: slot + icons("#1F2A44", .5)};
+const hero = (s, i) => `<svg role="img" aria-label="Phone, button strip ${s}" width="264" height="236" viewBox="0 0 264 236" fill="none" stroke-linecap="round" stroke-linejoin="round"><clipPath id="c${i}"><rect x="12" y="-40" width="240" height="264" rx="24"/></clipPath><rect x="2" y="-40" width="260" height="274" rx="34" fill="#1F2A44"/><g clip-path="url(#c${i})"><rect x="12" y="-40" width="240" height="264" fill="#FFF3E4"/><circle cx="186" cy="34" r="30" fill="#FFCF70"/>${waves}${strip[s]}</g></svg>`;
+const marks = {off: '<path d="M26,17V26M20,20A9,9 0 1 0 32,20"/>', check: '<path d="M18,26.5L23.5,32L34.5,20.5"/>', bang: '<path d="M26,17.5V28M26,34V34.2"/>'};
+const ring = (done, color, n) => `<svg role="img" aria-label="Step ${n} of 2" width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="var(--page)"/><circle cx="26" cy="26" r="20" fill="#fff" stroke="var(--tint)" stroke-width="5"/>${done ? `<circle cx="26" cy="26" r="20" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${done} 100" transform="rotate(-90 26 26)"/>` : ""}<text x="26" y="32.5" text-anchor="middle" font-size="19" font-weight="500" fill="#1C2233">${n}</text></svg>`;
+const badge = b => b.ring ? ring(...b.ring) : `<svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="${b[1]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="24" fill="${b[0]}" stroke="var(--page)" stroke-width="4"/>${marks[b[2]]}</svg>`;
+const ic = d => `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#474E60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const person = ic('<circle cx="12" cy="4.6" r="1.8"/><path d="M4.5,9L12,10.4L19.5,9M12,10.4V14.6L8.8,20.5M12,14.6L15.2,20.5"/>'), battery = ic('<rect x="2.5" y="7.5" width="16" height="9.5" rx="2.6"/><path d="M21.4,10.8V13.7M6.4,10.8V13.7M10.2,10.8V13.7"/>');
+const chev = '<svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#5A6174" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5,7.5L10,12.5L15,7.5"/></svg>';
+const steps = (list, btn) => `<ol>${list.map(t => `<li><span>${t}</span></li>`).join("")}</ol><button class="main">${btn}</button>`;
+const item = (g, icon, n, why, ok, open, todo, done) => `<details name="g${g}"${open ? " open" : ""}><summary>${icon}<div>${n}<small>${why}</small></div><span class="pill ${ok ? "done" : "todo"}">${ok ? "✓ Done" : "To do"}</span>${chev}</summary><div class="in">${ok ? done : todo}</div></details>`;
+let g = 0;
+// opens the first incomplete item; with both done, everything starts closed
+const list = (a, b) => (g++, `<div class="card">${item(g, person, "Accessibility", "Shows the buttons", a, !a, steps(["Tap <b>Open settings</b> below", "Tap <b>Installed apps</b>, then <b>Navbar</b>", "Turn the switch on"], "Open settings"), '<p>Navbar is allowed to show its buttons.</p><button class="quiet">Accessibility settings</button>')}${item(g, battery, "Battery", "Keeps Navbar running", b, a && !b, steps(["Tap <b>Keep Navbar running</b> below", "Tap <b>Allow</b>"], "Keep Navbar running"), '<p>Navbar is allowed to run in the background.</p><button class="quiet">Battery settings</button>')}</div>`);
+const toggle = on => `<div class="card"><div class="row"><div>Show the buttons<small>In Pokémon GO</small></div><button class="sw" role="switch" aria-checked="${on}" aria-label="Show the buttons"></button></div></div>`;
+const Y = ["#FBE3A6","#FFFCF4"], L = ["#DDD5FA","#FAF8FF"], B = ["#C3DEFB","#F6FAFF"], G = ["#DADFE8","#F8F9FB"], C = ["#FACDBB","#FFF9F6"];
+const screens = [
+ ["1. Setup", Y, "off", {ring: [0, "", 1]}, "Set up Navbar", "Two things to do, once.", list(0,0)],
+ ["2. Battery next", L, "on", {ring: [50, "#6A4CC8", 2]}, "Almost there", "One more step keeps it running.", list(1,0)],
+ ["3. All set", B, "on", ["#1F8049","#fff","check"], "You’re all set", "The buttons show up when you open Pokémon GO.", toggle(true) + list(1,1)],
+ ["4. Switched off by you", G, "off", ["#5A6174","#fff","off"], "Navbar is off", "Turn it back on whenever you like.", toggle(false) + list(1,1)],
+ ["Only if something breaks", C, "faded", ["#CF4E24","#fff","bang"], "Buttons aren’t working", "Your setup is fine. Navbar just needs a restart.", `<div class="card alert"><h2>Android disconnected the buttons</h2><p>This screen still works, but the part that draws the buttons has stopped.</p><button class="main">Restart the buttons</button></div>` + list(1,1)],
+];
+document.getElementById("screens").innerHTML = screens.map(([cap, [tint, page], s, b, h, sub, body], i) => `<figure><figcaption>${cap}</figcaption><div class="phone" style="--tint:${tint};--page:${page}"><div class="hero">${hero(s, i)}</div><div class="body">${badge(b)}<h1>${h}</h1><p class="sub">${sub}</p>${body}</div></div></figure>`).join("");
+}
+</script>
+</body>
+</html>

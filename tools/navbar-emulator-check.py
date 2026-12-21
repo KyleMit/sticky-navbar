@@ -99,7 +99,7 @@ def main():
 
     enabled = shell("settings", "get", "secure", "enabled_accessibility_services").strip()
     if SERVICE not in enabled.split(":"):
-        parser.error("Install the debug APK and both fixture APKs, then consent and enable Navbar Fixture Test.")
+        parser.error("Install the debug APK and both fixture APKs, then turn on Navbar Fixture Test in Accessibility settings.")
     if shell("getprop", "ro.build.version.sdk").strip() not in {"36", "37"}:
         parser.error("Use an Android 16 (API 36) or Android 17 (API 37) emulator.")
 

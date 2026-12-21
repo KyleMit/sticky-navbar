@@ -1,15 +1,54 @@
 <resources>
     <string name="app_name">Navbar</string>
     <string name="service_description">Shows Recents, Home and Back while the supported app is in front.</string>
-    <string name="disclosure">Navbar receives window-change events from apps on this phone to tell when %1$s opens or closes. It uses the app identity on this device to show or remove three navigation buttons. Tapping a button asks Android to open Recents, go Home or go Back. Navbar does not save or share your app history or capture your screen. You can turn it off in Accessibility settings.</string>
-    <string name="agree_settings">Agree and open settings</string>
-    <string name="open_settings">Open Accessibility settings</string>
-    <string name="cancel">Cancel</string>
-    <string name="service_on">Accessibility service enabled</string>
-    <string name="service_off">Accessibility service off</string>
-    <string name="settings_unavailable">Accessibility settings could not be opened.</string>
-    <string name="preview">Navigation strip preview</string>
     <string name="recents">Recents</string>
     <string name="home">Home</string>
     <string name="back">Back</string>
+
+    <string name="setup_title">Set up Navbar</string>
+    <string name="setup_message">Two things to do, once.</string>
+    <string name="setup_message_one">One more step turns on the buttons.</string>
+    <string name="almost_title">Almost there</string>
+    <string name="almost_message">One more step keeps it running.</string>
+    <string name="starting_title">Starting Navbar</string>
+    <string name="starting_message">This takes a few seconds.</string>
+    <string name="ready_title">You’re all set</string>
+    <string name="ready_message">The buttons show up when you open %1$s.</string>
+    <string name="paused_title">Navbar is off</string>
+    <string name="paused_message">Turn it back on whenever you like.</string>
+    <string name="disconnected_title">Buttons aren’t working</string>
+    <string name="disconnected_message">Navbar just needs a restart.</string>
+
+    <string name="show_buttons">Show the buttons</string>
+    <string name="show_buttons_when">While the game is open</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+
+    <string name="accessibility">Accessibility</string>
+    <string name="accessibility_reason">Shows the buttons</string>
+    <string name="accessibility_done">Navbar is allowed to show its buttons.</string>
+    <string name="accessibility_settings">Accessibility settings</string>
+    <string name="battery">Battery</string>
+    <string name="battery_reason">Keeps Navbar running</string>
+    <string name="battery_done">Navbar is allowed to run in the background.</string>
+    <string name="battery_settings">Battery settings</string>
+    <string name="to_do">To do</string>
+    <string name="done">Done</string>
+    <string name="expanded">Expanded</string>
+    <string name="collapsed">Collapsed</string>
+
+    <string name="step_open">Tap <b>Open settings</b> below</string>
+    <string name="step_find">Under <b>Downloaded apps</b>, tap <b>^1</b></string>
+    <string name="step_find_samsung">Tap <b>Installed apps</b>, then <b>^1</b></string>
+    <string name="step_on">Turn the switch on</string>
+    <string name="step_off_on">Turn the switch off, then on</string>
+    <string name="step_keep_running">Tap <b>Keep Navbar running</b> below</string>
+    <string name="step_allow">Tap <b>Allow</b></string>
+    <string name="open_settings">Open settings</string>
+    <string name="keep_running">Keep Navbar running</string>
+
+    <string name="disconnected_heading">Android disconnected the buttons</string>
+    <string name="disconnected_detail">This screen still works, but the part that draws the buttons has stopped.</string>
+    <string name="restart">Restart the buttons</string>
+    <string name="settings_unavailable">That settings page could not be opened.</string>
 </resources>

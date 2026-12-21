@@ -1,0 +1,32 @@
+<resources>
+    <color name="ink">#1C2233</color>
+    <color name="ink_soft">#474E60</color>
+    <color name="ink_quiet">#5A6174</color>
+    <color name="divider">#E8EAF0</color>
+    <color name="card">#FFFFFF</color>
+    <color name="action">#2557B8</color>
+    <color name="strip_tint">#33009688</color>
+
+    <color name="done_fill">#DDF3E3</color>
+    <color name="done_text">#17603A</color>
+    <color name="todo_fill">#FBE7B2</color>
+    <color name="todo_text">#6B4300</color>
+    <color name="alert_fill">#FDEBE3</color>
+    <color name="alert_text">#872C0C</color>
+
+    <color name="yellow_page">#FFFCF4</color>
+    <color name="yellow_tint">#FBE3A6</color>
+    <color name="yellow_badge">#B77900</color>
+    <color name="lilac_page">#FAF8FF</color>
+    <color name="lilac_tint">#DDD5FA</color>
+    <color name="lilac_badge">#6A4CC8</color>
+    <color name="blue_page">#F6FAFF</color>
+    <color name="blue_tint">#C3DEFB</color>
+    <color name="green_badge">#1F8049</color>
+    <color name="grey_page">#F8F9FB</color>
+    <color name="grey_tint">#DADFE8</color>
+    <color name="grey_badge">#5A6174</color>
+    <color name="coral_page">#FFF9F6</color>
+    <color name="coral_tint">#FACDBB</color>
+    <color name="coral_badge">#CF4E24</color>
+</resources>
