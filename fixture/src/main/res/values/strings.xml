@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Navbar Fullscreen Fixture</string>
+    <string name="open_profile">Open profile</string>
+    <string name="permission">Request Android permission</string>
+    <string name="pip">Enter picture-in-picture</string>
+    <string name="keyboard">Open the keyboard</string>
+    <string name="profile">Profile</string>
+    <string name="close_profile">Close profile</string>
+    <string name="close_symbol">×</string>
+    <string name="map_count">Map taps: %1$d</string>
+    <string name="drag_count">Map drags: %1$d</string>
+</resources>

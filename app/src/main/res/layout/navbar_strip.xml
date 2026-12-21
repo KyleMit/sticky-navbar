@@ -1,0 +1,4 @@
+<io.github.kylemit.navbar.NavbarStrip xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/strip_height"
+    android:layoutDirection="ltr" />

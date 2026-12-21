@@ -1,0 +1,56 @@
+Run,Fixture launch,Destination,Target callback to arm (ms),Other callback to removal request (ms),Sampled window count check
+1,cold,Other Fullscreen App,7,68,PASS
+2,cold,Settings,13,19,PASS
+3,cold,Other Fullscreen App,3,26,PASS
+4,cold,Settings,16,35,PASS
+5,cold,Other Fullscreen App,18,16,PASS
+6,warm,Settings,12,46,PASS
+7,warm,Other Fullscreen App,7,9,PASS
+8,warm,Settings,8,14,PASS
+9,warm,Other Fullscreen App,7,2,PASS
+10,warm,Settings,7,21,PASS
+11,warm,Other Fullscreen App,20,20,PASS
+12,warm,Settings,15,13,PASS
+13,warm,Other Fullscreen App,34,26,PASS
+14,warm,Settings,9,62,PASS
+15,warm,Other Fullscreen App,6,7,PASS
+16,warm,Settings,13,42,PASS
+17,warm,Other Fullscreen App,11,14,PASS
+18,warm,Settings,6,7,PASS
+19,warm,Other Fullscreen App,14,14,PASS
+20,warm,Settings,4,48,PASS
+21,warm,Other Fullscreen App,7,15,PASS
+22,warm,Settings,10,14,PASS
+23,warm,Other Fullscreen App,18,12,PASS
+24,warm,Settings,7,10,PASS
+25,warm,Other Fullscreen App,5,6,PASS
+26,warm,Settings,6,10,PASS
+27,warm,Other Fullscreen App,7,19,PASS
+28,warm,Settings,9,18,PASS
+29,warm,Other Fullscreen App,8,10,PASS
+30,warm,Settings,7,37,PASS
+31,warm,Other Fullscreen App,10,19,PASS
+32,warm,Settings,8,6,PASS
+33,warm,Other Fullscreen App,22,8,PASS
+34,warm,Settings,14,23,PASS
+35,warm,Other Fullscreen App,8,28,PASS
+36,warm,Settings,8,6,PASS
+37,warm,Other Fullscreen App,8,3,PASS
+38,warm,Settings,9,31,PASS
+39,warm,Other Fullscreen App,13,13,PASS
+40,warm,Settings,15,34,PASS
+41,warm,Other Fullscreen App,29,2,PASS
+42,warm,Settings,6,20,PASS
+43,warm,Other Fullscreen App,12,11,PASS
+44,warm,Settings,16,28,PASS
+45,warm,Other Fullscreen App,12,6,PASS
+46,warm,Settings,13,33,PASS
+47,warm,Other Fullscreen App,13,31,PASS
+48,warm,Settings,5,25,PASS
+49,warm,Other Fullscreen App,6,4,PASS
+50,warm,Settings,4,22,PASS
+51,warm,Other Fullscreen App,14,7,PASS
+52,warm,Settings,10,53,PASS
+53,warm,Other Fullscreen App,30,4,PASS
+54,warm,Settings,8,19,PASS
+55,warm,Other Fullscreen App,13,28,PASS

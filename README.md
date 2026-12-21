@@ -1,0 +1,55 @@
+# Navbar for Android
+
+Navbar is an Android 17 prototype that adds a 26 dp row of Recents, Home, and Back buttons to a single fullscreen app. Open the target through Android as usual and enable Navbar through its setup screen. The app uses window-change metadata and Android global navigation actions. Production builds ask for no runtime permissions and declare no accessibility content, gesture, or screenshot capabilities.
+
+The swipe-revealed Android bar can overlap Navbar, and an Android permission dialog can leave Navbar attached. The owner accepts both behaviors for the prototype. [Emulator results](docs/emulator-results.md) · [Acceptance log](docs/Navbar-Test-Log.csv)
+
+The [implementation plan](docs/Navbar-Implementation-Plan.md) and [PDF handoff](docs/Navbar-Implementation-Plan.pdf) document the design.
+
+## Build
+
+Use a JDK 17 or newer and install Android SDK Platform 37 and Platform Tools. Set `ANDROID_HOME` or let Android Studio generate `local.properties`. The project uses AGP 9.2.1 and the included Gradle 9.4.1 wrapper.
+
+```sh
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug \
+  :fixture:assembleDebug :fixture:assembleControl
+```
+
+| Build | Application ID | Target | Minimum Android |
+| --- | --- | --- | --- |
+| `:app:assembleDebug` | `io.github.kylemit.navbar.debug` | Fullscreen fixture | 17 |
+| `:app:assembleOwner` | `io.github.kylemit.navbar.owner` | `com.nianticlabs.pokemongo` | 16 |
+| `:app:bundleRelease` | `io.github.kylemit.navbar` | `com.nianticlabs.pokemongo` | 17 |
+
+The owner APK is debug-signed. The release build produces an unsigned AAB. Confirm the installed game package and application ID on the owner’s phone before a store upload.
+
+[Attached Samsung test results](docs/samsung-test-results.md)
+
+## Try the fixture
+
+Start a disposable API 37 phone AVD. In Android Settings, open **System → Navigation mode**, enable **3-button navigation**, and use its settings to choose **Recents, Home, Back**. Use a Google APIs or Google Play image with Chrome for the browser experiment. [Android navigation settings](https://support.google.com/android/answer/9079644?hl=en)
+
+```sh
+adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s emulator-5554 install -r fixture/build/outputs/apk/debug/fixture-debug.apk
+adb -s emulator-5554 install -r fixture/build/outputs/apk/control/fixture-control.apk
+```
+
+1. Open **Navbar Fixture Test**, choose **Agree and open settings**, then enable **Navbar Fixture Test** in Android Accessibility settings.
+2. Open **Navbar Fullscreen Fixture**. Accept Android’s first-time fullscreen tip if shown. Open the profile and use the rightmost button to return to the map. Try Home and Recents and return to the fixture.
+3. Switch from the fixture to **Other Fullscreen App** or Settings. You can check that Android removed the window with `adb -s emulator-5554 shell dumpsys window | rg 'Navbar strip'`.
+
+Run the repeated switch check and Chrome experiment from the repository root. Follow the Chrome helper’s prompts. The switch trials start with the Navbar strip visibly present in the fixture.
+
+```sh
+python3 tools/navbar-emulator-check.py --serial emulator-5554
+python3 tools/navbar-chrome-check.py --serial emulator-5554
+```
+
+To test window cleanup and service recovery after process loss, use the disposable emulator:
+
+```sh
+python3 tools/navbar-emulator-check.py --serial emulator-5554 --cold 0 --warm 0 --recovery
+```
+
+Enable only one Navbar service at a time. Disable it from Android Accessibility settings after testing.

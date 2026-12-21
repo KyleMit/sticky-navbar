@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Navbar</string>
+    <string name="service_description">Shows Recents, Home and Back while the supported app is in front.</string>
+    <string name="disclosure">Navbar receives window-change events from apps on this phone to tell when %1$s opens or closes. It uses the app identity on this device to show or remove three navigation buttons. Tapping a button asks Android to open Recents, go Home or go Back. Navbar does not save or share your app history or capture your screen. You can turn it off in Accessibility settings.</string>
+    <string name="agree_settings">Agree and open settings</string>
+    <string name="open_settings">Open Accessibility settings</string>
+    <string name="cancel">Cancel</string>
+    <string name="service_on">Accessibility service enabled</string>
+    <string name="service_off">Accessibility service off</string>
+    <string name="settings_unavailable">Accessibility settings could not be opened.</string>
+    <string name="preview">Navigation strip preview</string>
+    <string name="recents">Recents</string>
+    <string name="home">Home</string>
+    <string name="back">Back</string>
+</resources>

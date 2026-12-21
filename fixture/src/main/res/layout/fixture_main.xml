@@ -1,0 +1,52 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/map"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#295D4F"
+    android:focusableInTouchMode="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="56dp"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <Button
+            android:id="@+id/open_profile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/open_profile" />
+        <Button
+            android:id="@+id/permission"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/permission" />
+        <Button
+            android:id="@+id/pip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/pip" />
+        <EditText
+            android:id="@+id/keyboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:backgroundTint="#FFFFFF"
+            android:hint="@string/keyboard"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#DCF0E9" />
+        <TextView
+            android:id="@+id/drag_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/map_button"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp" />
+</FrameLayout>

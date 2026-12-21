@@ -1,0 +1,21 @@
+Run,Fixture launch,Destination,Target callback to arm (ms),Other callback to removal request (ms),WindowManager surface and input check
+1,cold,Other Fullscreen App,283,2,PASS
+2,cold,Settings,269,6,PASS
+3,cold,Other Fullscreen App,259,17,PASS
+4,cold,Settings,250,25,PASS
+5,cold,Other Fullscreen App,250,2,PASS
+6,warm,Settings,11,8,PASS
+7,warm,Other Fullscreen App,10,12,PASS
+8,warm,Settings,8,34,PASS
+9,warm,Other Fullscreen App,6,10,PASS
+10,warm,Settings,27,29,PASS
+11,warm,Other Fullscreen App,15,31,PASS
+12,warm,Settings,7,32,PASS
+13,warm,Other Fullscreen App,5,23,PASS
+14,warm,Settings,8,16,PASS
+15,warm,Other Fullscreen App,10,21,PASS
+16,warm,Settings,7,35,PASS
+17,warm,Other Fullscreen App,7,32,PASS
+18,warm,Settings,13,20,PASS
+19,warm,Other Fullscreen App,18,25,PASS
+20,warm,Settings,9,27,PASS
