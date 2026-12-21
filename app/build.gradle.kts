@@ -1,9 +1,13 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
 
-// Upload key details stay outside the repository, in ~/.gradle/gradle.properties.
-val uploadKeystore = providers.gradleProperty("navbar.upload.storeFile").orNull
+// Navbar shares Splotch's Google Play upload key. Pass -Pnavbar.uploadKey=<path to its keystore.properties>.
+// The storeFile in that file is relative to its own folder. Without the property, the release is unsigned.
+val uploadKeyFile = providers.gradleProperty("navbar.uploadKey").orNull?.let(::file)
+val uploadKey = Properties().apply { uploadKeyFile?.inputStream()?.use(::load) }
 
 android {
     namespace = "io.github.kylemit.navbar"
@@ -22,12 +26,12 @@ android {
     }
 
     signingConfigs {
-        if (uploadKeystore != null) {
+        if (uploadKeyFile != null) {
             create("upload") {
-                storeFile = file(uploadKeystore)
-                storePassword = providers.gradleProperty("navbar.upload.storePassword").get()
-                keyAlias = providers.gradleProperty("navbar.upload.keyAlias").get()
-                keyPassword = providers.gradleProperty("navbar.upload.keyPassword").get()
+                storeFile = uploadKeyFile.resolveSibling(uploadKey.getProperty("storeFile"))
+                storePassword = uploadKey.getProperty("storePassword")
+                keyAlias = uploadKey.getProperty("keyAlias")
+                keyPassword = uploadKey.getProperty("keyPassword")
             }
         }
     }

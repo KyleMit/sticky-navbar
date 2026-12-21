@@ -10,7 +10,7 @@ For the agent entering Navbar into Google Play Console. Everything to type or up
 
 - **Internal testing only.** Never create or promote a release on closed testing, open testing or production.
 - **Ask the owner right before:** accepting any terms or legal declaration, creating the app, uploading the first bundle, and starting the rollout.
-- **Never type, show or copy** the upload key's password.
+- **Never open, show or copy** Splotch's `keystore.properties` or its password. The build reads it by itself.
 - **Don't guess.** If the Console asks for something not covered here, or its wording changes the meaning of an answer, stop and ask the owner.
 - Only complete Part 4 if the Console requires it. Google says you can [start an internal test before completing app setup](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en).
 
@@ -19,13 +19,7 @@ For the agent entering Navbar into Google Play Console. Everything to type or up
 - [ ] Have a Play Console developer account, signed in, in the browser the agent will use. Finish any verification shown on its Home page.
 - [ ] Choose a **public contact email**. Google requires one, and it can appear on the store page.
 - [ ] Choose the **tester's Google account**. It must be the one used in the Play Store app on the phone.
-- [ ] Run this once in Terminal, from the repository folder. It creates the upload key without showing its password.
-
-  ```sh
-  tools/create-upload-key.sh
-  ```
-
-- [ ] Back up the two files it names.
+- [ ] Make sure Splotch's `android/upload-keystore.jks` and `android/keystore.properties` are backed up. Navbar signs with the same upload key, so there is no new key to create.
 
 ## Part 2 · Build the bundle
 
@@ -33,11 +27,19 @@ Run from the repository folder, on `main`.
 
 ```sh
 export ANDROID_HOME=~/Library/Android/sdk
-./gradlew :app:testDebugUnitTest :app:lintRelease :app:bundleRelease
+./gradlew -Pnavbar.uploadKey="$HOME/Code/Splotch/android/keystore.properties" \
+  :app:testDebugUnitTest :app:lintRelease :app:bundleRelease
 jarsigner -verify app/build/outputs/bundle/release/app-release.aab
+keytool -printcert -jarfile app/build/outputs/bundle/release/app-release.aab | grep SHA256
 ```
 
-The last command must say `jar verified`. Its warnings about a self-signed certificate and a missing timestamp are normal. If it says `jar is unsigned`, the key from Part 1 is missing: stop.
+`jarsigner` must say `jar verified`. Its warnings about a self-signed certificate and a missing timestamp are normal. If it says `jar is unsigned`, the `-Pnavbar.uploadKey` setting was left out.
+
+The SHA256 line must match this fingerprint of Splotch's upload key. If it doesn't, stop.
+
+```text
+5D:B3:B5:04:1D:23:2C:2A:C4:13:C1:62:0B:6A:5A:84:AA:DB:9E:39:7E:7C:49:5A:3E:07:11:FB:7E:8D:DE:1B
+```
 
 **File to upload:** `app/build/outputs/bundle/release/app-release.aab`
 
@@ -66,7 +68,7 @@ Choose **Create app**.
 ### Create the release
 
 1. On **Internal testing**, choose **Create new release**. If it is disabled, open the Dashboard and finish only the tasks it lists, using Part 4.
-2. For Play App Signing, keep the default **Google-generated key**.
+2. For Play App Signing, keep the default **Google-generated key**. Don't choose to reuse Splotch's app signing key. Only the upload key is shared.
 3. Upload the bundle. Check that the Console shows version code **1**, version name **0.1.0** and target API **37**.
 4. Release name: `0.1.0 internal 1`
 5. Release notes:
@@ -163,7 +165,7 @@ This Play build has not run on the Samsung before. If the battery steps don't ma
 ## Report back
 
 - The tester link and the release status
-- The upload certificate's SHA-256 fingerprint, from **Play app signing**
+- Whether the upload certificate on the **Play app signing** page matches the fingerprint in Part 2
 - Every warning the Console showed, word for word
 - Any answer from Part 4 that was used or changed
 - Results of the five phone checks

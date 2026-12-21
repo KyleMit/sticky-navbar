@@ -11,7 +11,7 @@
 
 ## First release
 
-Follow the [Play Console handoff](play-console-handoff.md). It covers the upload key, the build, every Console field and the phone checks.
+Follow the [Play Console handoff](play-console-handoff.md). It covers signing, the build, every Console field and the phone checks.
 
 ## Later releases
 
@@ -19,7 +19,8 @@ Follow the [Play Console handoff](play-console-handoff.md). It covers the upload
 2. Build and check the signature:
 
    ```sh
-   ./gradlew :app:testDebugUnitTest :app:lintRelease :app:bundleRelease
+   ./gradlew -Pnavbar.uploadKey="$HOME/Code/Splotch/android/keystore.properties" \
+     :app:testDebugUnitTest :app:lintRelease :app:bundleRelease
    jarsigner -verify app/build/outputs/bundle/release/app-release.aab
    ```
 
@@ -30,4 +31,4 @@ Follow the [Play Console handoff](play-console-handoff.md). It covers the upload
 - **Privacy policy.** The [draft](privacy-policy.md) needs a contact email and a public web address. Google also expects a [link inside the app](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en), which Navbar can't have until that address exists.
 - **Accessibility declaration.** Google's pages don't say whether internal testing waives [the form and its video](https://support.google.com/googleplay/android-developer/answer/10964491?hl=en).
 
-If the upload key is ever lost, Google can [reset it](https://support.google.com/googleplay/android-developer/answer/9842756?hl=en) from the **Play app signing** page.
+Navbar and Splotch share an upload key. If it is ever lost or leaked, both apps need a reset. Google can [reset it](https://support.google.com/googleplay/android-developer/answer/9842756?hl=en) from the **Play app signing** page.
