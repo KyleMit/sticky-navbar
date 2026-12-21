@@ -140,6 +140,19 @@
                     android:id="@+id/item_battery"
                     layout="@layout/setup_item" />
             </LinearLayout>
+
+            <Button
+                android:id="@+id/privacy_policy"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:minHeight="48dp"
+                android:text="@string/privacy_policy"
+                android:textAllCaps="false"
+                android:textColor="@color/ink_quiet"
+                android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

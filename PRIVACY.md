@@ -1,6 +1,6 @@
 # Navbar privacy policy
 
-*Last updated December 20, 2026*
+*Last updated December 21, 2026*
 
 Navbar shows Recents, Home and Back buttons over one supported game.
 
@@ -14,4 +14,4 @@ Navbar shows Recents, Home and Back buttons over one supported game.
 
 **Your choice.** Turn Navbar off at any time in Android's Accessibility settings, or uninstall it.
 
-**Contact.** ADD A CONTACT EMAIL BEFORE PUBLISHING
+**Contact.** Navbar is made by Kyle Mitofsky. Send privacy questions to [kylemit.dev@gmail.com](mailto:kylemit.dev@gmail.com).

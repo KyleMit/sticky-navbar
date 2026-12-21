@@ -15,7 +15,7 @@ Done. It followed the [Play Console handoff](play-console-handoff.md). It covers
 
 ## Later releases
 
-Version 2 and the store page have their own [update handoff](update-handoff.md).
+The next update and the store page have their own [update handoff](update-handoff.md).
 
 1. Raise `versionCode` in `app/build.gradle.kts`. Google Play rejects a code it has already seen.
 2. Build and check the signature:
@@ -30,7 +30,7 @@ Version 2 and the store page have their own [update handoff](update-handoff.md).
 
 ## Still open
 
-- **Privacy policy.** The [draft](privacy-policy.md) needs a contact email and a public web address. Google also expects a [link inside the app](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en), which Navbar can't have until that address exists.
+- **Privacy policy.** Published from [PRIVACY.md](../../PRIVACY.md) and linked at the bottom of the setup screen. Its address is built into the app, so don't move or rename that file.
 - **Accessibility declaration.** Google's pages don't say whether internal testing waives [the form and its video](https://support.google.com/googleplay/android-developer/answer/10964491?hl=en).
 
 Navbar and Splotch share an upload key. If it is ever lost or leaked, both apps need a reset. Google can [reset it](https://support.google.com/googleplay/android-developer/answer/9842756?hl=en) from the **Play app signing** page.

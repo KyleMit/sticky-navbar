@@ -1,6 +1,6 @@
 # Play Console handoff
 
-**This first release is done.** For version 2 and the store page, use the [update handoff](update-handoff.md), which points back here for shared answers.
+**This first release is done.** For the next update and the store page, use the [update handoff](update-handoff.md), which points back here for shared answers.
 
 For the agent entering Navbar into Google Play Console. Everything to type or upload is here.
 
@@ -58,7 +58,7 @@ Choose **Create app**.
 | Default language | English (United States) – en-US |
 | App or game | App |
 | Free or paid | Free |
-| Contact email | From the owner |
+| Contact email | `kylemit.dev@gmail.com` |
 | Developer Program Policies, US export laws, Play App Signing terms | Owner confirms, then accept |
 
 ### Add the tester
@@ -115,7 +115,7 @@ The owner uploads it, for example as an unlisted YouTube video, and supplies the
 
 | Declaration | Answer |
 | --- | --- |
-| Privacy policy | Needs a public web address, so stop and ask the owner. The draft is [privacy-policy.md](privacy-policy.md) and still needs the contact email. |
+| Privacy policy | `https://github.com/KyleMit/sticky-navbar/blob/main/PRIVACY.md` |
 | Ads | No ads |
 | Sign-in details | Nothing is restricted. No sign-in, account or payment. |
 | Target audience | 18 and over only |

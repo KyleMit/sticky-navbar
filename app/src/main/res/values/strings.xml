@@ -50,6 +50,10 @@
     <string name="open_settings">Open settings</string>
     <string name="keep_running">Keep Navbar running</string>
 
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/KyleMit/sticky-navbar/blob/main/PRIVACY.md</string>
+    <string name="page_unavailable">That page could not be opened.</string>
+
     <string name="disclosure_title">How Navbar uses accessibility</string>
     <string name="disclosure_message">Navbar uses Android’s AccessibilityService API to tell when your game is open and to go Back, Home or to Recents when you tap a button.</string>
     <string name="disclosure_sees_heading">What it sees</string>

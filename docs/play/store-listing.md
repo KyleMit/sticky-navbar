@@ -52,14 +52,14 @@ Navbar is an independent app. It is not affiliated with, endorsed by or sponsore
 | --- | --- |
 | App or game | App |
 | Category | Tools |
-| Contact email | From the owner |
+| Contact email | `kylemit.dev@gmail.com` |
 | Website, phone | Leave empty |
 
 ## App content
 
 Use the answers in [Part 4 of the handoff](play-console-handoff.md#part-4--answers-if-the-console-asks). For a complete page, do all of them this time, not only the ones the Console demands.
 
-The **privacy policy** needs a public web address. The [draft](privacy-policy.md) needs a contact email first.
+**Privacy policy:** `https://github.com/KyleMit/sticky-navbar/blob/main/PRIVACY.md`
 
 ## About the images
 

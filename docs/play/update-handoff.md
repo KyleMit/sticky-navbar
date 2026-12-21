@@ -1,28 +1,30 @@
-# Version 2 and store page handoff
+# Update and store page handoff
 
-For the agent working in Google Play Console. Navbar 0.1.0 is already live on **Internal testing**. This adds the new icon and fills in the store page.
+For the agent working in Google Play Console. Navbar 0.1.0 is already live on **Internal testing**. This uploads 0.1.2, with the new icon and a privacy policy link, and fills in the store page.
 
 The [rules in the first handoff](play-console-handoff.md#rules) still apply: internal testing only, ask the owner before any legal declaration or rollout, and never open Splotch's `keystore.properties`.
 
-## Needed from the owner
+## Shared answers
 
-- [ ] The public contact email
-- [ ] The public web address of the privacy policy. The text is in [privacy-policy.md](privacy-policy.md) and needs the same email.
+| | |
+| --- | --- |
+| Public contact email | `kylemit.dev@gmail.com` |
+| Privacy policy | `https://github.com/KyleMit/sticky-navbar/blob/main/PRIVACY.md` |
 
-Without the web address, do Parts 1 and 2 and stop there.
+## Part 1 · Upload the update
 
-## Part 1 · Upload version 2
+If 0.1.1 was already uploaded, that's fine. This replaces it.
 
 The signed file is `app/build/outputs/bundle/release/app-release.aab`. If it is missing, run Part 2 of the [first handoff](play-console-handoff.md#part-2--build-the-bundle).
 
 1. Open **Test and release → Testing → Internal testing** and choose **Create new release**.
-2. Upload the bundle. Check that it shows version code **2** and version name **0.1.1**.
-3. Release name: `0.1.1 internal 2`
+2. Upload the bundle. Check that it shows version code **3** and version name **0.1.2**.
+3. Release name: `0.1.2 internal 3`
 4. Release notes:
 
    ```text
    <en-US>
-   New app icon.
+   New app icon, and a link to the privacy policy.
    </en-US>
    ```
 
@@ -42,7 +44,7 @@ If the Console offers to send changes for review, tell the owner exactly what wo
 
 ## Report back
 
-- Whether version 2 is available to testers
+- Whether 0.1.2 is available to testers
 - Anything the Console still marks as incomplete, word for word
 - Anything sent for review
 

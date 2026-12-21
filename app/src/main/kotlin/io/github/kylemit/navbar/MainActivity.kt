@@ -70,6 +70,9 @@ class MainActivity : Activity() {
         }
         findViewById<View>(R.id.switch_row).setOnClickListener { setButtonsOn(!buttonsSwitch.isChecked) }
         findViewById<View>(R.id.restart).setOnClickListener { restartService() }
+        findViewById<View>(R.id.privacy_policy).setOnClickListener {
+            open(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.privacy_policy_url))), R.string.page_unavailable)
+        }
     }
 
     override fun onStart() {
@@ -304,11 +307,11 @@ class MainActivity : Activity() {
         open(Intent(action, Uri.fromParts("package", packageName, null)))
     }
 
-    private fun open(intent: Intent) {
+    private fun open(intent: Intent, failure: Int = R.string.settings_unavailable) {
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, R.string.settings_unavailable, Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, failure, Toast.LENGTH_SHORT).show()
         }
     }
 
