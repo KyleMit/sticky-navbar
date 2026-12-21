@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the Android 17 fixture's app switching and process recovery on a disposable emulator."""
+"""Check fixture app switching and process recovery on an Android 16 or 17 emulator."""
 
 import argparse
 import re
@@ -100,8 +100,8 @@ def main():
     enabled = shell("settings", "get", "secure", "enabled_accessibility_services").strip()
     if SERVICE not in enabled.split(":"):
         parser.error("Install the debug APK and both fixture APKs, then consent and enable Navbar Fixture Test.")
-    if shell("getprop", "ro.build.version.sdk").strip() != "37":
-        parser.error("Use an API 37 emulator.")
+    if shell("getprop", "ro.build.version.sdk").strip() not in {"36", "37"}:
+        parser.error("Use an Android 16 (API 36) or Android 17 (API 37) emulator.")
 
     control = TARGET + ".control"
     start(control)

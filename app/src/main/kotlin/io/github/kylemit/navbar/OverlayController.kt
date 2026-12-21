@@ -17,6 +17,7 @@ internal class OverlayController(
 ) {
     private val windows = context.getSystemService(WindowManager::class.java)
     private var current: Overlay? = null
+    private var touchProtectionActive = false
     private val recheckInsets = Runnable {
         val overlay = current ?: return@Runnable
         if (!overlay.armed) updateFromInsets(overlay, overlay.strip.rootWindowInsets)
@@ -70,7 +71,7 @@ internal class OverlayController(
         return try {
             windows.addView(strip, params)
             // Display-wide insets can still describe the outgoing window at attachment.
-            if (!overlay.armed) scheduleInsetsRecheck(overlay)
+            if (!overlay.armed && !touchProtectionActive) scheduleInsetsRecheck(overlay)
             trace("ATTACH")
             true
         } catch (_: WindowManager.BadTokenException) {
@@ -93,10 +94,19 @@ internal class OverlayController(
         if (!visible && !overlay.armed && current === overlay) scheduleInsetsRecheck(overlay)
     }
 
+    fun setTouchProtectionActive(active: Boolean) {
+        if (touchProtectionActive == active) return
+        touchProtectionActive = active
+        val overlay = current ?: return
+        if (active) overlay.strip.removeCallbacks(recheckInsets)
+        updateFromInsets(overlay, overlay.strip.rootWindowInsets)
+        if (!active && !overlay.armed && current === overlay) scheduleInsetsRecheck(overlay)
+    }
+
     fun acceptsInput(generation: Long): Boolean {
         val overlay = current ?: return false
         val insets = overlay.strip.rootWindowInsets ?: return false
-        return overlay.generation == generation && overlay.armed &&
+        return !touchProtectionActive && overlay.generation == generation && overlay.armed &&
             overlay.strip.isAttachedToWindow && !blocksStrip(insets)
     }
 
@@ -116,7 +126,10 @@ internal class OverlayController(
     }
 
     private fun updateFromInsets(overlay: Overlay, insets: WindowInsets?) {
-        updateInput(overlay, show = !overlay.keyboardVisible && insets != null && !blocksStrip(insets))
+        updateInput(
+            overlay,
+            show = !touchProtectionActive && !overlay.keyboardVisible && insets != null && !blocksStrip(insets),
+        )
     }
 
     private fun scheduleInsetsRecheck(overlay: Overlay) {
@@ -147,8 +160,8 @@ internal class OverlayController(
             overlay.strip.disarm()
             overlay.strip.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
             overlay.strip.alpha = 0f
-            if (!overlay.keyboardVisible) scheduleInsetsRecheck(overlay)
-            trace("SUSPEND_INSETS")
+            if (!overlay.keyboardVisible && !touchProtectionActive) scheduleInsetsRecheck(overlay)
+            trace(if (touchProtectionActive) "SUSPEND_TOUCH_PROTECTION" else "SUSPEND_INSETS")
         }
     }
 

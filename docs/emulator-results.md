@@ -1,4 +1,4 @@
-# Android 17 emulator results
+# Emulator test results
 
 Tested December 20, 2026 on a Pixel 8 AVD with the API 37 Google APIs ARM64 image (revision 8, build `CE2A.260420.051.A3`), three-button navigation, 1080 × 2400 at 420 dpi, Navbar 0.1.0 debug, and Chrome 145.0.7632.218. The fullscreen test and control apps were local fixtures.
 
@@ -70,3 +70,11 @@ A separate 540 × 1200 emulator recording sampled eight warm fixture/Settings ro
 The debug APK, debug-signed owner APK, fullscreen and control APKs, and unsigned release AAB built. Six local Kotlin policy tests passed. Debug and release lint reported zero errors with an advisory about the intentionally pinned Gradle version. The merged release manifest contains one accessibility service, protected by its bind permission, with zero requested permissions. The bundled DEX contains the proposed Pokémon GO package and has no fixture target.
 
 The [acceptance log](Navbar-Test-Log.csv) records individual observations and remaining checks. Pokémon GO, Samsung One UI and Play installation are outside this emulator run.
+
+## Android 16 and 17 compatibility
+
+The same Navbar debug APK and fixture APKs ran on a disposable Android 16 API 36 AVD and the existing Android 17 API 37 AVD. Each passed two cold and six warm app-switch cycles and both process-rebind scenarios. The Android 16 setup screen reported the service enabled after the normal setup and confirmation flow.
+
+The Android 16 test image used the native Back, Home, Recents order. The Android 17 AVD used the reversed native order that matches Navbar. The Samsung running Android 16 already had the matching production-target owner code installed.
+
+The debug, owner and release APK manifests declare minimum API 36 and target API 37. The release bundle built, all nine unit tests passed, and lint found no newer-API calls at the new minimum. A separate build of the owner app and fixture against the Android 16 SDK also succeeded.

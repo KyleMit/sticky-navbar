@@ -23,6 +23,10 @@ class NavbarService : AccessibilityService() {
     private val inputMethods by lazy { getSystemService(InputMethodManager::class.java) }
     private val power by lazy { getSystemService(PowerManager::class.java) }
     private val keyguard by lazy { getSystemService(KeyguardManager::class.java) }
+    private val samsungDevice = Build.MANUFACTURER.equals("samsung", ignoreCase = true)
+    private val touchProtection by lazy {
+        if (samsungDevice) SamsungTouchProtection(this, overlay::setTouchProtectionActive) else null
+    }
     private var state = VisibilityPolicy.State()
     private var connected = false
 
@@ -37,6 +41,7 @@ class NavbarService : AccessibilityService() {
         invalidate()
         if (!connected) {
             registerReceiver(screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), RECEIVER_NOT_EXPORTED)
+            touchProtection?.start()
             connected = true
         }
     }
@@ -48,6 +53,10 @@ class NavbarService : AccessibilityService() {
 
         val changes = event.contentChangeTypes
         val onPrimaryDisplay = event.displayId == Display.DEFAULT_DISPLAY
+        if (onPrimaryDisplay && state.targetInFront && isSamsungTouchProtectionWindow(event)) {
+            overlay.setTouchProtectionActive(true)
+            return
+        }
         // These non-focusable panels can close without a new event from the game.
         if (onPrimaryDisplay && state.targetInFront && isTransientSystemPanel(event)) {
             overlay.refreshInsets(state.generation)
@@ -117,8 +126,13 @@ class NavbarService : AccessibilityService() {
         className = event.className,
         fullscreen = event.isFullScreen,
         paneChange = event.contentChangeTypes != 0,
-        samsung = Build.MANUFACTURER.equals("samsung", ignoreCase = true),
+        samsung = samsungDevice,
     )
+
+    private fun isSamsungTouchProtectionWindow(event: AccessibilityEvent): Boolean =
+        TransientSystemPanel.matchesTouchProtection(
+            event.packageName, event.className, event.isFullScreen, event.contentChangeTypes != 0,
+        ) && touchProtection?.isActive() == true
 
     private fun isSamsungNavigationFrame(event: AccessibilityEvent): Boolean =
         !event.isFullScreen &&
@@ -144,7 +158,8 @@ class NavbarService : AccessibilityService() {
 
     private fun onClick(action: NavigationAction, generation: Long) {
         if (!state.allows(generation) || !deviceAllowsOverlay() ||
-            !overlay.acceptsInput(generation) || !navigation.isAvailable(action)
+            !overlay.acceptsInput(generation) || touchProtection?.isActive() == true ||
+            !navigation.isAvailable(action)
         ) return
 
         if (action != NavigationAction.BACK) invalidate()
@@ -165,6 +180,7 @@ class NavbarService : AccessibilityService() {
         if (connected) {
             connected = false
             unregisterReceiver(screenOff)
+            touchProtection?.stop()
         }
         invalidate()
     }

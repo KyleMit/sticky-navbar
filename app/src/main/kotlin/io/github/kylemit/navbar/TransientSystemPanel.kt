@@ -1,6 +1,8 @@
 package io.github.kylemit.navbar
 
 internal object TransientSystemPanel {
+    private const val GAME_TOOLS_PACKAGE = "com.samsung.android.game.gametools"
+
     fun matches(
         packageName: CharSequence?,
         className: CharSequence?,
@@ -17,9 +19,19 @@ internal object TransientSystemPanel {
                 else -> false
             }
             // One UI 8 identifies the non-focusable Game Booster window with its root view class.
-            "com.samsung.android.game.gametools" ->
+            GAME_TOOLS_PACKAGE ->
                 samsung && !paneChange && className.contentEquals("android.view.ViewGroup")
             else -> false
         }
     }
+
+    // This window keeps game focus but catches touches across the entire display.
+    fun matchesTouchProtection(
+        packageName: CharSequence?,
+        className: CharSequence?,
+        fullscreen: Boolean,
+        paneChange: Boolean,
+    ): Boolean = !fullscreen && !paneChange &&
+        packageName.contentEquals(GAME_TOOLS_PACKAGE) &&
+        className.contentEquals("android.widget.FrameLayout")
 }

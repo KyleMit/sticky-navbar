@@ -33,4 +33,15 @@ class TransientSystemPanelTest {
         assertFalse(TransientSystemPanel.matches(packageName, popup, fullscreen = false, paneChange = false, samsung = false))
         assertFalse(TransientSystemPanel.matches("com.android.systemui", popup, fullscreen = false, paneChange = false, samsung = true))
     }
+
+    @Test fun distinguishesTouchProtectionFromOtherSamsungWindows() {
+        val packageName = "com.samsung.android.game.gametools"
+        val presenter = "android.widget.FrameLayout"
+        assertTrue(TransientSystemPanel.matchesTouchProtection(packageName, presenter, fullscreen = false, paneChange = false))
+        assertFalse(TransientSystemPanel.matchesTouchProtection(packageName, presenter, fullscreen = true, paneChange = false))
+        assertFalse(TransientSystemPanel.matchesTouchProtection(packageName, presenter, fullscreen = false, paneChange = true))
+        assertFalse(TransientSystemPanel.matchesTouchProtection(packageName, "android.view.ViewGroup", fullscreen = false, paneChange = false))
+        assertFalse(TransientSystemPanel.matchesTouchProtection("com.sec.android.app.launcher", presenter, fullscreen = false, paneChange = false))
+        assertFalse(TransientSystemPanel.matches(packageName, presenter, fullscreen = false, paneChange = false, samsung = true))
+    }
 }

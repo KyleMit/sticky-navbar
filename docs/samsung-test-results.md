@@ -2,7 +2,7 @@
 
 On December 20, 2026, the attached Samsung SM-G990U1 reported Android 16 (API 36), One UI 8.0, and build `BP2A.250605.031.A3`. It runs Pokémon GO 0.441.2 (version code 2026121002), installed as `com.nianticlabs.pokemongo`, and Chrome 159.0.8154.81.
 
-The debug-signed Navbar Owner Test APK built, installed, and opened successfully. It uses `io.github.kylemit.navbar.owner` and a minimum SDK of 36. The emulator and release APK configurations both require API 37. Owner lint reported zero errors, and all six policy unit tests passed.
+The debug-signed Navbar Owner Test APK built, installed, and opened successfully. It uses `io.github.kylemit.navbar.owner` and a minimum SDK of 36. In the initial test only the owner build used that minimum. The app now uses API 36 as the minimum for all build types. Owner lint reported zero errors, and all six policy unit tests passed in the initial test.
 
 ## Setup
 
@@ -61,3 +61,11 @@ After each panel, the Navbar Back button closed the Pokémon GO main menu. Home 
 ### Secure lock and unlock
 
 The Samsung was securely locked with Pokémon GO open. Navbar was absent while the display was off and while the secure lock screen was visible. After the owner unlocked normally, the first sample of the same Pokémon GO task already had one touchable strip. It remained touchable on the following check. The app stayed in the same task throughout the trial, and the Navbar service process stayed running.
+
+## Game Booster Touch protection
+
+Navbar went missing after Samsung automatically activated Touch protection while Pokémon GO was idle. When protection ended, the game still had focus and Android sent no new Pokémon GO window event. Opening and closing the notification shade restored the strip in the same task.
+
+The fix keeps the existing strip hidden and untouchable during Touch protection. It observes the Samsung Touch protection setting and briefly waits for the covering window to close before restoring input. App switches still clear foreground evidence. The fix uses the existing service access. [Samsung’s Touch protection instructions](https://www.samsung.com/latin_en/support/apps-services/how-to-use-touch-protection-in-the-game-booster-app/)
+
+On the Android 17 emulator, simulated protection suspended and restored the same input window. Rapid reactivation kept it disarmed, and clearing protection after switching apps left the strip absent. On the Samsung, three actual Touch protection cycles kept the strip untouchable while active and restored the same touchable strip after dragging the lock icon, with Pokémon GO in the original task throughout.
