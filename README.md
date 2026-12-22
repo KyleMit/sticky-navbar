@@ -65,3 +65,7 @@ The app uses that permission only to turn its own service off and on. Uninstalli
 The Google Play build leaves this permission out, so it always uses the guided steps.
 
 Enable only one Navbar service at a time. Disable it from Android Accessibility settings after testing.
+
+## License
+
+[MIT](LICENSE)
