@@ -57,7 +57,7 @@ Navbar is an independent app. It is not affiliated with, endorsed by or sponsore
 
 ## App content
 
-Use the answers in [Part 4 of the handoff](play-console-handoff.md#part-4--answers-if-the-console-asks). For a complete page, do all of them this time, not only the ones the Console demands.
+The answers are in [What Play has on file](internal-release.md#what-play-has-on-file).
 
 **Privacy policy:** `https://github.com/KyleMit/sticky-navbar/blob/main/PRIVACY.md`
 
